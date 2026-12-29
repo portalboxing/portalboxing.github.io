@@ -1,0 +1,64 @@
+{
+ "name": "Portal Boxing",
+ "short_name": "Portal Boxing",
+ "description": "Latihan tinju: timer ronde, pelatih yang menyebut combo, tutorial, dan sparring 3D.",
+ "lang": "id",
+ "id": "./",
+ "start_url": "./",
+ "scope": "./",
+ "display": "fullscreen",
+ "display_override": [
+  "fullscreen",
+  "standalone"
+ ],
+ "orientation": "any",
+ "background_color": "#c3211b",
+ "theme_color": "#c3211b",
+ "categories": [
+  "fitness",
+  "sports",
+  "games"
+ ],
+ "icons": [
+  {
+   "src": "ikon/ikon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "ikon/ikon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "ikon/ikon-penuh-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "maskable"
+  },
+  {
+   "src": "ikon/ikon-penuh-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ],
+ "screenshots": [
+  {
+   "src": "ikon/layar-tegak.jpg",
+   "sizes": "786x1560",
+   "type": "image/jpeg",
+   "form_factor": "narrow",
+   "label": "Sparring 3D"
+  },
+  {
+   "src": "ikon/layar-lebar.jpg",
+   "sizes": "1600x720",
+   "type": "image/jpeg",
+   "form_factor": "wide",
+   "label": "Sparring horizontal"
+  }
+ ]
+}
