@@ -1,8 +1,8 @@
 // Mode offline. Berkas ini dibuat oleh site.py; jangan diubah dengan tangan.
 // INTI disimpan saat dipasang, NANTI (enam lawan) diunduh diam-diam sesudahnya, KAMERA hanya kalau kamera dipakai.
-const VERSI = 'fd16a6e3c0';
+const VERSI = 'd14e3c7408';
 const INTI = {
- "index.html": "326bc5c1803f",
+ "index.html": "202292c64724",
  "ring3d.js": "4d033f5a2267",
  "three.module.min.js": "e2b5ee6bccd3",
  "three.core.min.js": "61ba0df005b0",
