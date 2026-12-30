@@ -1,8 +1,8 @@
 // Mode offline. Berkas ini dibuat oleh site.py; jangan diubah dengan tangan.
 // INTI disimpan saat dipasang, NANTI (enam lawan) diunduh diam-diam sesudahnya, KAMERA hanya kalau kamera dipakai.
-const VERSI = '8915e8c644';
+const VERSI = 'fd16a6e3c0';
 const INTI = {
- "index.html": "55abab02e966",
+ "index.html": "326bc5c1803f",
  "ring3d.js": "4d033f5a2267",
  "three.module.min.js": "e2b5ee6bccd3",
  "three.core.min.js": "61ba0df005b0",
@@ -39,7 +39,7 @@ const NANTI = {
  "sari.jpg": "dbbb23fb5693"
 };
 const KAMERA = {
- "pose-worker.js": "4d0b5b15fd2e",
+ "pose-worker.js": "043f6f9c4ff8",
  "vision.js": "de6e7d53d322",
  "vision_wasm.js": "4a97e2520ba5",
  "pose.wasm": "f00ec4731faa",
