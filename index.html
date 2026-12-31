@@ -403,14 +403,14 @@ const d3Box=()=>{const st=$('stage'),a=st.getBoundingClientRect(),b=$('ring').ge
 // pukulan terakhir disimpan sebentar supaya tarikan baliknya selesai
 const d3P=(s,a,n)=>{if(a&&d3P.a!=a)d3P.a=a;const q=d3P.a;return s&&q&&!s.dw&&!s.ko&&T.ph=='work'&&n<q.th+480&&(a==q||n>q.th-20)?{side:q.a.s,type:pName(q),t:q.t,th:q.th,now:n}:null};
 const d3Draw=()=>{const on=G3&&S.d3&&!g3b&&G3.ready&&G3.id==g3w&&!!T.spar==(g3w!='pelatih')&&$('ring').parentNode==$('stage');if(RT.classList.contains('d3')!=!!on)RT.classList.toggle('d3',!!on);if(!on)return;
- if($('stage').inert&&g3f)return;const n=performance.now();const slow=camOn&&T.ph=='work'&&CV.iv>42;if(T.ph=='idle'&&(g3f++&1))return;if(slow&&(d3Draw.k=!d3Draw.k))return;g3f++;if(!g3box||g3f%24<2||d3Draw.h!=innerHeight+T.ph){g3box=d3Box();d3Draw.h=innerHeight+T.ph}if(!g3box)return;
+ if($('stage').inert&&g3f)return;const n=performance.now();const cap=camOn&&T.ph=='work'?Math.max([CV.iv>42?32:0,48,66,66][CV.lv],(d3Draw.c||0)*2.5):0;if(T.ph=='idle'&&(g3f++&1))return;if(cap&&n-(d3Draw.t||0)<cap)return;if(cap&&g3q<(CV.lv?2:1)){g3q=CV.lv?2:1;G3.shadows(false);g3box=null}g3f++;if(!g3box||g3f%24<2||d3Draw.h!=innerHeight+T.ph){g3box=d3Box();d3Draw.h=innerHeight+T.ph}if(!g3box)return;
  const s=T.spar,a=s?.atk,ou=s&&n<(s.ouch||0),bk=now%3.7;
- G3.draw({X,box:g3box,flip:flip(),opp:!!s,o:s?.o||0,fall:Math.max(0,Math.min(1,X.fl[0])),kneel:Math.max(0,X.fl[1]),dt:Math.min(.05,Math.max(0,now-(d3Draw.n??now))),up:!!s&&n<(s.gu||0),punch:d3P(s,a,n),
+ const c0=performance.now();G3.draw({X,box:g3box,flip:flip(),opp:!!s,o:s?.o||0,fall:Math.max(0,Math.min(1,X.fl[0])),kneel:Math.max(0,X.fl[1]),dt:Math.min(.05,Math.max(0,now-(d3Draw.n??now))),up:!!s&&n<(s.gu||0),punch:d3P(s,a,n),
   glow:a&&!a.done&&S.hint>0&&T.ph=='work'&&!s.dw?[a.a.s,S.hint>1?TL[pName(a)][1]:'#ffc53a',.24+.16*Math.sin(now*22)]:null,mark:D3M,
   blink:ou||bk<.13?1:s&&(s.dw?.who=='op'&&!X.fl[1])?.9:0,jaw:ou?.2:s&&s.op<s.c.hp*.4?.05+.03*Math.sin(now*4):0,eye:[Math.max(-.5,Math.min(.5,-(X.yw[0]*.42+X.hd[0]*.006)*.9)),Math.max(-.12,Math.min(.12,-X.yw[1]*.12))]});
- d3Draw.n=now;
+ d3Draw.n=now;d3Draw.c=(d3Draw.c||0)*.8+(performance.now()-c0)*.2;
  // kalau berat, kurangi ketajaman dan bayangan, terakhir kembali ke 2D
- const d=(n-(d3Draw.t||n))/(slow?2:1);d3Draw.t=n;if(T.ph!='idle'&&d>0&&d<400){g3s.push(d);if(g3s.length>=60){const m=g3s.sort((p,q)=>p-q)[30];g3s=[];T.fps=Math.round(1000/m);if(slow&&g3q<2||m>(g3q<2?29:52)){if(g3q<2){g3q++;if(g3q==1)G3.shadows(false);g3box=null}else{d3Off();cue('HP-nya berat, kembali ke gambar 2D',2500)}}}}};
+ const d=n-(d3Draw.t||n);d3Draw.t=n;if(!cap&&T.ph!='idle'&&d>0&&d<400){g3s.push(d);if(g3s.length>=60){const m=g3s.sort((p,q)=>p-q)[30];g3s=[];T.fps=Math.round(1000/m);if(m>(g3q<2?29:52)){if(g3q<2){g3q++;if(g3q==1)G3.shadows(false);g3box=null}else{d3Off();cue('HP-nya berat, kembali ke gambar 2D',2500)}}}}};
 const copy=o=>Object.fromEntries(Object.entries(o).map(([k,v])=>[k,[...v]]));
 // X = posisi, V = kecepatan, Y = sasaran, W = kelincahan pegas
 const X={...copy(N),hd:[0,0,0],sq:[0],tw:[0,0],wh:[0,0,1],yw:[0,0],rt:[0,0],fl:[0,0]},V=Object.fromEntries(Object.entries(X).map(([k,v])=>[k,v.map(()=>0)]));
@@ -851,7 +851,8 @@ const mkNet=(NW,old)=>{const H=24,F=23,C=14,IDX=[0,7,8,11,12,13,14,15,16,19,20],
    const q=IDX.map(i=>[m[i].x*a,m[i].y]);[15,16].forEach((i,k)=>{if(vis(i)<.25&&wr[k]){const g=wr[k];[5+k,7+k,9+k].forEach((j,z)=>q[j]=g[z])}else wr[k]=[5+k,7+k,9+k].map(j=>q[j])});
    // posisi guard diambil dari gambar-gambar sebelum detektor siap
    if(!rest){q0.push([q]);if(q0.length>15)q0.shift()}if(!old.ready)return out;
-   const Y=w?Math.atan2(w[12].z-w[11].z,w[11].x-w[12].x):0;if(lp&&t-lp.t>400)reset();if(!lp){lp={t,q,Y};tick=t;return out}
+   const Y=w?Math.atan2(w[12].z-w[11].z,w[11].x-w[12].x):0;// macet sebentar: sambung dari titik terakhir. Macet lama: mulai antrean baru, posisi guard tetap dipakai
+   if(lp&&t-lp.t>900){const k=rest,z=sw;reset();rest=k;sw=z;prev=q}if(!lp){lp={t,q,Y};tick=t;return out}
    const raw=[];while(tick<=t){const u=t>lp.t?Math.max(0,(tick-lp.t)/(t-lp.t)):1;step(tick,q.map((p,i)=>[0,1].map(k=>lp.q[i][k]+(p[k]-lp.q[i][k])*u)),lp.Y+(Y-lp.Y)*u,.73-.06*sens,raw);tick+=1000/30}
    lp={t,q,Y};
    for(const[c,S,T]of raw){const n=NC[c],s=n.slice(-1);if(c>9){out.push({k:n[0]=='s'?'slip':'roll',dir:s,t:T});continue}
@@ -891,27 +892,32 @@ const sketch=n=>{const c=$('cc'),v=$('cv');if(c.width!=vW()||c.height!=vH()){c.w
 // Jalur kamera. Tiap HP beda: ada yang cepat di chip grafis (GPU), ada yang di prosesor (CPU), ada yang paling cepat
 // kalau keduanya bergantian. Saat pertama dinyalakan, semuanya diukur dengan gambar sungguhan lalu yang tercepat dipakai.
 let pwL=[],pwA=[],tun=null,lastR=0,sent=0,pbuf=null;
-const camSav=v=>{try{if(v===undefined)return JSON.parse(localStorage.getItem('pb-cam')||'null');localStorage.setItem('pb-cam',JSON.stringify(v))}catch(e){return null}};
+const camSav=v=>{try{if(v===undefined)return JSON.parse(localStorage.getItem('pb-cam2')||'null');localStorage.setItem('pb-cam2',JSON.stringify(v))}catch(e){return null}};
 const mkW=d=>new Promise((ok,no)=>{const w=new Worker('pose-worker.js'),o={w,d,q:0,s:0,ms:0},bad=e=>{clearTimeout(to);w.terminate();no(e)},to=setTimeout(()=>bad(Error('lama')),30000);w.onerror=bad;
  w.onmessage=({data:e})=>{if(!e.ready)return bad(Error(e.error));clearTimeout(to);w.onerror=()=>{o.q=0};w.onmessage=({data:e})=>{o.q=Math.max(0,o.q-1);o.s=performance.now();if(e.ms)o.ms=o.ms?o.ms+(e.ms-o.ms)*.2:e.ms;if(!camOn||e.t<=lastR||!pwA.includes(o))return;const iv=e.t-lastR;lastR=e.t;if(tun?.got&&e.n)tun.got(iv);onPose(e.n,e.w,e.t)};ok(o)};w.postMessage({buf:pbuf.slice(0),d})});
+// prosesor diutamakan, karena chip grafis juga menggambar ringnya saat sparring
 // jarak antar gambar yang sungguh terbaca, median dari 14 gambar setelah pemanasan
 const camM=(l,tk)=>new Promise(ok=>{pwA=l;const a=[];let n=0;tk.got=iv=>{if(++n<=6)return;a.push(iv);if(a.length>=14){tk.got=null;ok(a.sort((p,q)=>p-q)[7])}}});
 const tune=async()=>{const tk=tun={},A=pwL[0];let B=null;try{const a=await camM([A],tk);if(tun!=tk)return;let keep=[A],m=A.d,best=a;
   if(a>45){try{B=await mkW(A.d=='GPU'?'CPU':'GPU')}catch(e){}if(tun!=tk){B?.w.terminate();return}
-   if(B){pwL.push(B);const b=await camM([B],tk);if(tun!=tk)return;const c=A.d=='CPU'?a:b,g=A.d=='GPU'?a:b,cpu=c<=g*1.15;keep=[pwL.find(o=>o.d==(cpu?'CPU':'GPU'))];m=keep[0].d;best=cpu?c:g;
-    const two=await camM([A,B],tk);if(tun!=tk)return;if(two<best*.8){keep=[A,B];m='2';best=two}}}
+   if(B){pwL.push(B);const b=await camM([B],tk);if(tun!=tk)return;const c=A.d=='CPU'?a:b,g=A.d=='GPU'?a:b,cpu=c<=g*1.4;keep=[pwL.find(o=>o.d==(cpu?'CPU':'GPU'))];m=keep[0].d;best=cpu?c:g;
+    const two=await camM([A,B],tk);if(tun!=tk)return;if(two<best*.65){keep=[A,B];m='2';best=two}}}
   pwA=keep;for(const o of pwL)if(!keep.includes(o))o.w.terminate();pwL=keep;pl2=keep;camSav({m,iv:Math.round(best),at:Date.now()});tun=null;CV.iv=0;cpaint()}catch(e){if(tun==tk){tun=null;pwA=pwL;cpaint()}}};
 const camHalt=()=>{if(tun){tun=null;while(pwL.length>1)pwL.pop().w.terminate();pwA=pwL}for(const o of pwL)o.q=0};
 const look=()=>{if(!camOn)return;requestAnimationFrame(look);const v=$('cv'),t=performance.now();if(v.currentTime==lastV||v.readyState<2||t-look.t<28)return;
  if(pwA.length){for(const o of pwA)if(o.q&&t-o.s>900)o.q=0;
   // gambar berikutnya dikirim sedikit sebelum yang sekarang selesai, supaya tidak ada waktu menganggur
-  const o=pwA.filter(o=>!o.q||o.q<2&&o.ms>25&&t-o.s>o.ms*.75).sort((a,b)=>a.q-b.q)[0];if(!o||pwA.length>1&&t-sent<Math.min(...pwA.map(o=>o.ms))*.45)return;
+  const o=pwA.filter(o=>!o.q||o.q<2&&o.ms>25&&o.ms<90&&t-o.s>o.ms*.88).sort((a,b)=>a.q-b.q)[0];if(!o||pwA.length>1&&t-sent<Math.min(...pwA.map(o=>o.ms))*.45)return;
   look.t=sent=t;lastV=v.currentTime;if(!o.q)o.s=t;o.q++;createImageBitmap(grabF(v)).then(b=>o.w.postMessage({bmp:b,t},[b])).catch(()=>{o.q=Math.max(0,o.q-1)});return}
  look.t=t;lastV=v.currentTime;
  let q;try{q=pl2.detectForVideo(grabF(v),t)}catch(e){return}onPose(q.landmarks[0],q.worldLandmarks[0],t)};look.t=0;
 // kecepatan kamera: jarak antar gambar dan jeda sampai titik tubuh selesai dihitung
 // cf = gambar yang ditampilkan kamera per detik; hanya catatan, tidak selalu tepat
-const CV={iv:0,lag:0,t:0,cf:0,ct:0,cn:0},camF=t=>{const n=$('cv').getVideoPlaybackQuality?.().totalVideoFrames||0;if(n<CV.cn||!CV.ct||t-CV.ct>6000){CV.ct=t;CV.cn=n}else if(t-CV.ct>2500){CV.cf=Math.round((n-CV.cn)*1000/(t-CV.ct));CV.ct=t;CV.cn=n}},camI=()=>`${pwA.length>1?'CPU+GPU':pwA[0]?.d||'utama'} ${Math.round(1000/(CV.iv||1e3))}fps ${Math.round(CV.lag)}ms olah${pwA.map(o=>Math.round(o.ms)).join('+')} inti${navigator.hardwareConcurrency||0} kamera${CV.cf}`,camV=t=>{const d=t-CV.t,l=performance.now()-t;CV.t=t;if(d>0&&d<600){CV.iv=CV.iv?CV.iv+(d-CV.iv)*.08:d;CV.lag=CV.lag?CV.lag+(l-CV.lag)*.08:l}};
+const CV={iv:0,lag:0,t:0,cf:0,ct:0,cn:0,lv:0,bs:0,ls:[],lw:[]},camF=t=>{const n=$('cv').getVideoPlaybackQuality?.().totalVideoFrames||0;if(n<CV.cn||!CV.ct||t-CV.ct>6000){CV.ct=t;CV.cn=n}else if(t-CV.ct>2500){CV.cf=Math.round((n-CV.cn)*1000/(t-CV.ct));CV.ct=t;CV.cn=n}},camI=()=>`${pwA.length>1?'CPU+GPU':pwA[0]?.d||'utama'} ${Math.round(1000/(CV.iv||1e3))}fps ${Math.round(CV.lag)}ms olah${pwA.map(o=>Math.round(o.ms)).join('+')} inti${navigator.hardwareConcurrency||0} kamera${CV.cf} p50 ${camQ(CV.ls,.5)} p98 ${camQ(CV.ls,.98)} lv${CV.lv}`,// Jeda tiap gambar dicatat. Kalau saat berlatih jedanya jauh di atas biasanya, gambar 3D dikurangi supaya kamera kebagian tenaga.
+camQ=(a,p)=>{a=[...a].sort((x,y)=>x-y);return a.length?Math.round(a[Math.min(a.length-1,a.length*p|0)]):0},
+camG=l=>{if(T.ph!='work'||T.paused){if(!$('cam2').hidden&&!tun)CV.bs=CV.bs?CV.bs+(l-CV.bs)*.05:l;return}CV.ls.push(l);if(CV.ls.length>6000)CV.ls.shift();CV.lw.push(l);if(CV.lw.length<14)return;const p=camQ(CV.lw,.85);CV.lw=[];if(p>Math.max(130,(CV.bs||90)*1.6)){if(CV.lv<2)CV.lv++;else if(CV.lv==2&&p>220&&RT.classList.contains('d3')){CV.lv=3;d3Off();cue('Gambar 2D dulu, supaya kamera tidak telat',2800)}}},
+camT2=()=>`${CV.iv?Math.round(1000/CV.iv):0} gambar per detik, jeda biasa ${camQ(CV.ls,.5)} ms, terlama ${camQ(CV.ls,.98)} ms`,
+camV=t=>{const d=t-CV.t,l=performance.now()-t;camG(l);CV.t=t;if(d>0&&d<600){CV.iv=CV.iv?CV.iv+(d-CV.iv)*.08:d;CV.lag=CV.lag?CV.lag+(l-CV.lag)*.08:l}};
 const onPose=(n,w,t)=>{const v=$('cv');if(!camOn)return;sketch(n);
  if(!n){if(!$('cam2').hidden)cst('Badan tidak terlihat. Mundur sedikit dan nyalakan lampu.',1);return}
  camV(t);camF(t);det.want(wantOf());for(const e of det.feed(t,n,vW()/vH(),S.stance,S.sens,w))onHit(e);if(rec)recPush(t,n,w);
@@ -1030,7 +1036,7 @@ const PW=2,EW=.67;
 const PD={1:5,2:9,3:10,4:10,5:11,6:12,'1b':5,'2b':9,'3b':11};
 const PAUSE=()=>T.paused||T.ph!='work';
 const spOff=()=>{intent(null);d3Use('pelatih');T.spar=null;T.rx=null;$('stage').classList.remove('sp','rx');$('hud').hidden=$('spc').hidden=true;$('quick').hidden=$('pips').hidden=false;$('cue').textContent=''};
-const spStart=(lv,car=null)=>{if(T.ph=='done'||base)toIdle();T.pg=null;S.slv=lv;keep();base=S;S={...S,rounds:3,work:90,rest:30,prep:6,warn:true,wc:false};
+const spStart=(lv,car=null)=>{CV.ls=[];CV.lw=[];if(T.ph=='done'||base)toIdle();T.pg=null;S.slv=lv;keep();base=S;S={...S,rounds:3,work:90,rest:30,prep:6,warn:true,wc:false};
  const oi=car==null?S.opp:CAR[car].o,O=OP[oi]||OP[0],st=car==null?styOf(S.gst,O):O.ai,c1=SL[lv],c0={...c1,tele:c1.tele*(st.tele||1),dmg:c1.dmg*(st.dmg||1),hp:c1.hp*(st.hp||1)};T.spar={lv,car,kd:0,km:0,dw:null,o:st.lefty?-1:1,sty:st,at:st.lefty?LEFTY:AT,ad:S.auto?Math.max(.8,Math.min(1.25,S.adp)):1,c:{...c0,gap:c0.gap.map(g=>g*st.g),two:Math.max(0,c0.two+st.two),grd:Math.max(.1,Math.min(.88,c0.grd+st.grd))},me:100,op:c0.hp,st:100,atk:null,open:0,cam:null,block:0,ev:[],av:0,tk:0,ld:0,by:{},ko:''};up0();prep();$('stage').classList.add('sp');$('call').innerHTML='';
  for(const[i,k]of(S.stance=='o'?[[0,'slipl'],[2,'slipr']]:[[0,'slipr'],[2,'slipl']])){const b=$('spc').children[i];b.dataset.p=k;b.textContent=nm(k)}
  setOpp(oi);$('hn').textContent=opp.n;$('hud').hidden=false;$('spc').hidden=camOn;$('quick').hidden=$('pips').hidden=true;cue(camOn?'Naikkan guard':'Pakai tombol di bawah',4000);hud();mark={};label('')};
@@ -1092,7 +1098,7 @@ const spEnd=()=>{const s=T.spar;if(!s||s.end)return;s.end=1;s.dw=null;const left
  const rec1=hAdd({kind:'sparring',name:`${s.car==null?'Lawan':'Karier,'} ${opp.n}, ${s.c.n.toLowerCase()}, ${s.sty.n.toLowerCase()}`,adp:+s.ad.toFixed(2),secs:R.secs,rounds:T.r,combos:0,res,gfx:RT.classList.contains('d3')?`3D q${g3q} ${T.fps||0}fps`:S.d3?'2D otomatis':'2D',cam:camOn?camI():'',hk:(s.hs||[]).filter(k=>k[0]=='h').length,...(s.car==null?{}:{car:s.car}),av:s.av,tk:s.tk,ld:s.ld,by:s.by});
  phase('done',0);bell(3);awake(false);cue(res,6000,p>q||s.ko=='menang'?'go':'bad');after(()=>say([cl],res,'en'),1500);after(()=>{if(T.ph!='done')return;const n=Object.values(s.by).reduce((a,b)=>a+b,0),all=s.av+s.tk;
   sheet(res,`<div class="big"><div><b>${pct(s.av,all)}%</b><span>serangan dihindari</span></div><div><b>${s.ld}</b><span>pukulan masuk</span></div><div><b>${s.bl||0}</b><span>pukulan diblok</span></div><div><b>${s.mx||0}</b><span>combo terpanjang</span></div><div><b>${s.tk}</b><span>kali kena</span></div><div><b>${s.kd}</b><span>lawan jatuh</span></div><div><b>${s.km}</b><span>kamu jatuh</span></div><div><b>${left}</b><span>sisa nyawamu</span></div></div>
-  <p style="margin-top:18px">${all&&pct(s.av,all)<50?'Tunggu dulu. Lihat bahu lawan bergerak, hindari, baru balas. Memukul saat dia rapat banyak diblok.':n&&s.ld/n<.5?'Hindarannya bagus. Simpan pukulan untuk saat tulisan Balas muncul.':'Hindaran dan balasannya sudah nyambung.'+(s.lv<2?' Coba naik ke level berikutnya.':'')}</p>${s.car==null?'<button data-a="again" class="pri">Sparring lagi</button> <button data-a="lv">Ganti lawan atau level</button>':won?s.car+1<CAR.length?`<div class="cr">${pic(OP[CAR[s.car+1].o])}<div><b>${fresh?'Lawan baru terbuka':'Berikutnya'}: ${OP[CAR[s.car+1].o].n}</b><small>${OP[CAR[s.car+1].o].ai.tip}</small></div></div><button data-a="nx" class="pri">Lawan ${OP[CAR[s.car+1].o].n}</button> <button data-a="ca">Lihat karier</button>`:`<p><strong>${fresh?'Kamu juara baru! Semua lawan sudah kalah.':'Sabuknya masih milikmu.'}</strong></p><button data-a="ca" class="pri">Lihat karier</button>`:`<p><strong>Cara melawan ${opp.n}:</strong> ${opp.ai.tip}</p><button data-a="again" class="pri">Coba lagi</button> <button data-a="ca">Lihat karier</button>`}`,{again:()=>{shClose();wakeAudio();awake(true);spStart(s.lv,s.car)},lv:sparSheet,ca:()=>carSheet(),nx:()=>carGo(s.car+1)})},3600)};
+  <p style="margin-top:18px">${all&&pct(s.av,all)<50?'Tunggu dulu. Lihat bahu lawan bergerak, hindari, baru balas. Memukul saat dia rapat banyak diblok.':n&&s.ld/n<.5?'Hindarannya bagus. Simpan pukulan untuk saat tulisan Balas muncul.':'Hindaran dan balasannya sudah nyambung.'+(s.lv<2?' Coba naik ke level berikutnya.':'')}</p>${CV.ls.length?`<p><small>Kamera: ${camT2()}</small></p>`:''}${s.car==null?'<button data-a="again" class="pri">Sparring lagi</button> <button data-a="lv">Ganti lawan atau level</button>':won?s.car+1<CAR.length?`<div class="cr">${pic(OP[CAR[s.car+1].o])}<div><b>${fresh?'Lawan baru terbuka':'Berikutnya'}: ${OP[CAR[s.car+1].o].n}</b><small>${OP[CAR[s.car+1].o].ai.tip}</small></div></div><button data-a="nx" class="pri">Lawan ${OP[CAR[s.car+1].o].n}</button> <button data-a="ca">Lihat karier</button>`:`<p><strong>${fresh?'Kamu juara baru! Semua lawan sudah kalah.':'Sabuknya masih milikmu.'}</strong></p><button data-a="ca" class="pri">Lihat karier</button>`:`<p><strong>Cara melawan ${opp.n}:</strong> ${opp.ai.tip}</p><button data-a="again" class="pri">Coba lagi</button> <button data-a="ca">Lihat karier</button>`}`,{again:()=>{shClose();wakeAudio();awake(true);spStart(s.lv,s.car)},lv:sparSheet,ca:()=>carSheet(),nx:()=>carGo(s.car+1)})},3600)};
 // karier: urutan lawan dari yang termudah, dengan level dasarnya
 const CAR=[{o:1,lv:0},{o:2,lv:0},{o:5,lv:1},{o:4,lv:1},{o:3,lv:2},{o:0,lv:2}];
 const carN=()=>Math.min(CAR.length,Math.max((base||S).car|0,...HS.filter(s=>s.car>=0&&/^Menang/.test(s.res)).map(s=>(s.car|0)+1)));

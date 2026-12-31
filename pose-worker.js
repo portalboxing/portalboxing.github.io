@@ -6,7 +6,7 @@ onmessage = async ({ data }) => {
   if (data.buf) {
     const files = { wasmLoaderPath: 'vision_wasm.js', wasmBinaryPath: 'pose.wasm' };
     try {
-      pl = await exports.PoseLandmarker.createFromOptions(files, { baseOptions: { modelAssetBuffer: new Uint8Array(data.buf), delegate: data.d }, runningMode: 'VIDEO', numPoses: 1, minPoseDetectionConfidence: .5, minTrackingConfidence: .5 });
+      pl = await exports.PoseLandmarker.createFromOptions(files, { baseOptions: { modelAssetBuffer: new Uint8Array(data.buf), delegate: data.d }, runningMode: 'VIDEO', numPoses: 1, minPoseDetectionConfidence: .5, minPosePresenceConfidence: .3, minTrackingConfidence: .3 });
       postMessage({ ready: 1 });
     } catch (e) { postMessage({ error: String(e) }); }
     return;
